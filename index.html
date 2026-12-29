@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Idea Slate</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAABnklEQVRYhe2XTytEURiHn/ecKQsi/w2yRNSgmJ2FZL6B7HwBCxYoH8BCLLC2Z2enzFKiUQoZSZKaRsafIhajmXuPjWEoV6Y7czf3t7q389bznHPvOfe+Ql5Cof4OS6lJIIKhFSjDnbwBCYxELTEr58cHF7kByV1094ZnMcwDAZegvyUrRuZOT2JLADoPvgCoIsMBFEKkoanl5T6V3JfOnnC7hngJZv4zWdEqpLQw5QEcIGAsa0IBEQ/gH5GI+njbvUqb+mur1VYYRgdsBtttRJwqC0qZ47MPaFgcy9JYaQBY29FsHmpXDRy3XbDKfMIB+tpsV+F/Cugfk1VFOCVKcfD4Ar6AL+AL+AKFC1jW93vb/W+Rs8DNk5B6/voJOLx2f8GkuydsnApqymG4y+b2CXYvFcaxujCBtIsNyH+TVkDCIzhAQmEk6qHAtrLErAAZD+AZW2RVP6SSj43BljQwUlK8yPTZUWxLA9zdJvfqm5pfBRnK9YtFTAaYiR8fLJMPu0/d7NcFWzcEo0CqgQoXW7Y34ApYR+vx+FFsKzfwDowOb29lv9OvAAAAAElFTkSuQmCC" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 180 180%22 width=%22180%22 height=%22180%22 role=%22img%22 aria-label=%22Idea Slate%22%3E%3Crect x=%220%22 y=%220%22 width=%22180%22 height=%22180%22 rx=%2238%22 fill=%22%232B2F36%22 /%3E%3Crect x=%2244%22 y=%2242%22 width=%2222%22 height=%2296%22 rx=%2211%22 fill=%22%23E0A030%22 /%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --ink: #1a1a18;
-      --ink-mid: #6b6b67;
-      --ink-faint: #c8c8c2;
-      --paper: #f9f8f5;
-      --accent: #2e2e2c;
-      --line: rgba(0,0,0,0.08);
+      --ink: #2b2f36;
+      --ink-mid: #62666d;
+      --paper: #faf7f2;
+      --line: rgba(43,47,54,0.12);
+      --slate: #2b2f36;
+      --cursor: #e0a030;
     }
 
     html { font-size: 16px; }
@@ -38,36 +40,26 @@
       max-width: 560px;
       display: flex;
       flex-direction: column;
-      gap: 0;
     }
 
-    .rule {
-      width: 40px;
-      height: 1.5px;
-      background: var(--ink);
-      margin-bottom: 2rem;
-    }
+    .wordmark { margin-bottom: 2rem; line-height: 0; }
 
-    .wordmark {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.8rem, 8vw, 4.2rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 1.5rem;
+    .logo {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
     }
-
-    .wordmark em {
-      font-style: italic;
-      color: var(--ink-mid);
-    }
+    .logo .slate { fill: var(--slate); }
+    .logo .cursor { fill: var(--cursor); }
+    .logo .name { fill: var(--ink); }
 
     .tagline {
-      font-size: 1rem;
-      font-weight: 300;
+      font-size: 1.0625rem;
+      font-weight: 400;
       color: var(--ink-mid);
       line-height: 1.65;
-      max-width: 360px;
+      max-width: 380px;
       margin-bottom: 3rem;
     }
 
@@ -91,7 +83,7 @@
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink-faint);
+      color: var(--ink-mid);
     }
 
     .badge {
@@ -104,21 +96,22 @@
       letter-spacing: 0.02em;
     }
 
+    /* Dark mode: delete this block to keep the beige background for everyone */
     @media (prefers-color-scheme: dark) {
       :root {
-        --ink: #f0efe9;
-        --ink-mid: #9a9992;
-        --ink-faint: #4a4a46;
-        --paper: #141412;
-        --line: rgba(255,255,255,0.08);
+        --ink: #faf7f2;
+        --ink-mid: #b0b2b5;
+        --paper: #2b2f36;
+        --line: rgba(250,247,242,0.16);
+        --slate: #e0a030;
+        --cursor: #2b2f36;
       }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <div class="rule" role="presentation"></div>
-    <h1 class="wordmark">Idea&nbsp;<em>Slate</em></h1>
+    <h1 class="wordmark"><svg class="logo" viewBox="24 24 795 136" role="img" aria-label="Idea Slate" xmlns="http://www.w3.org/2000/svg"><g transform="translate(23.86 24.0) scale(0.7556)"><rect x="0" y="0" width="180" height="180" rx="38" class="slate" /><rect x="44" y="42" width="22" height="96" rx="11" class="cursor" /></g><path class="name" transform="translate(185.87 142.0)" d="M29.22 0H9.99V-100H29.22ZM75.92 1.76Q66.08 1.76 58.59 -3.08Q51.1 -7.93 46.99 -16.45Q42.88 -24.96 42.88 -35.98Q42.88 -47.14 47.06 -55.58Q51.25 -64.02 58.74 -68.72Q66.23 -73.42 75.92 -73.42Q85.46 -73.42 92.51 -69.02Q99.56 -64.61 103.52 -56.24Q107.49 -47.87 107.49 -35.98Q107.49 -24.52 103.52 -16.08Q99.56 -7.64 92.44 -2.94Q85.32 1.76 75.92 1.76ZM79.3 -16.01Q86.78 -16.01 91.48 -21.51Q96.18 -27.02 96.18 -35.83Q96.18 -44.79 91.48 -50.29Q86.78 -55.8 79.3 -55.8Q71.95 -55.8 67.18 -50.29Q62.41 -44.79 62.41 -35.98Q62.41 -27.17 67.18 -21.59Q71.95 -16.01 79.3 -16.01ZM100.15 0 95.3 -17.03H96.62V-53.01H95.3V-100H114.54V0ZM162.11 1.47Q151.4 1.47 143.32 -3.16Q135.24 -7.78 130.84 -16.15Q126.43 -24.52 126.43 -35.83Q126.43 -46.99 130.84 -55.43Q135.24 -63.88 143.32 -68.65Q151.4 -73.42 162.11 -73.42Q172.98 -73.42 180.98 -68.58Q188.99 -63.73 193.39 -55.29Q197.8 -46.84 197.8 -35.98Q197.8 -34.36 197.72 -32.82Q197.65 -31.28 197.36 -30.25H142.14V-44.64H182.82L179.88 -37.74Q179.88 -46.84 175.55 -52.57Q171.22 -58.3 162.11 -58.3Q154.19 -58.3 149.34 -53.38Q144.49 -48.46 144.49 -40.23V-32.45Q144.49 -23.79 149.41 -18.87Q154.33 -13.95 162.85 -13.95Q170.34 -13.95 174.6 -17.03Q178.85 -20.12 181.94 -24.67L195.3 -17.03Q190.46 -8.08 182.16 -3.3Q173.86 1.47 162.11 1.47ZM231.28 2.06Q223.35 2.06 217.33 -0.95Q211.31 -3.96 208.08 -9.47Q204.85 -14.98 204.85 -22.32Q204.85 -29.66 208.3 -35.1Q211.75 -40.53 217.77 -43.54Q223.79 -46.55 231.42 -46.55Q241.85 -46.55 248.38 -41.78Q254.92 -37 257.27 -28.19L248.31 -29.37V-46.7Q248.31 -50.81 245.37 -54.04Q242.44 -57.27 235.83 -57.27Q231.72 -57.27 226.73 -56.31Q221.73 -55.36 216.3 -52.72L210.57 -66.81Q216.89 -69.9 224.01 -71.66Q231.13 -73.42 238.33 -73.42Q248.16 -73.42 254.63 -69.9Q261.09 -66.37 264.32 -60.21Q267.55 -54.04 267.55 -46.11V0H252.28L248.16 -13.66L257.27 -16.3Q254.77 -7.64 248.09 -2.79Q241.41 2.06 231.28 2.06ZM236.56 -12.63Q241.85 -12.63 245.08 -15.27Q248.31 -17.91 248.31 -22.32Q248.31 -26.87 245.08 -29.44Q241.85 -32.01 236.56 -32.01Q231.28 -32.01 228.05 -29.44Q224.82 -26.87 224.82 -22.32Q224.82 -17.91 228.05 -15.27Q231.28 -12.63 236.56 -12.63ZM350.46 2.35Q342.09 2.35 334.6 -0.15Q327.11 -2.64 321.16 -7.93Q315.21 -13.22 311.1 -21.73L326.37 -30.98Q330.93 -23.2 337.09 -19.38Q343.26 -15.57 351.34 -15.57Q358.68 -15.57 362.5 -18.72Q366.31 -21.88 366.31 -27.17Q366.31 -30.54 364.63 -32.97Q362.94 -35.39 358.68 -37.59Q354.42 -39.79 346.34 -41.56Q334.3 -44.49 327.47 -48.9Q320.65 -53.3 317.86 -59.25Q315.07 -65.2 315.07 -72.39Q315.07 -81.06 319.25 -87.59Q323.44 -94.13 331.22 -97.94Q339 -101.76 349.72 -101.76Q362.06 -101.76 370.43 -96.99Q378.8 -92.22 384.08 -84.14L368.81 -73.72Q364.7 -79 359.49 -81.28Q354.27 -83.55 348.84 -83.55Q341.79 -83.55 338.05 -80.76Q334.3 -77.97 334.3 -72.98Q334.3 -68.58 338.05 -65.42Q341.79 -62.26 352.66 -59.62Q364.99 -56.68 372.33 -52.42Q379.68 -48.16 382.83 -42.14Q385.99 -36.12 385.99 -27.61Q385.99 -19.09 381.66 -12.33Q377.33 -5.58 369.32 -1.62Q361.32 2.35 350.46 2.35ZM415.8 0.73Q410.95 0.73 406.92 -1.32Q402.88 -3.38 400.46 -7.71Q398.03 -12.04 398.03 -18.94V-100H417.12V-25.7Q417.12 -20.56 419.18 -19.02Q421.23 -17.47 424.17 -17.47V-0.29Q422.56 0.29 420.28 0.51Q418 0.73 415.8 0.73ZM458.38 2.06Q450.46 2.06 444.43 -0.95Q438.41 -3.96 435.18 -9.47Q431.95 -14.98 431.95 -22.32Q431.95 -29.66 435.4 -35.1Q438.85 -40.53 444.88 -43.54Q450.9 -46.55 458.53 -46.55Q468.96 -46.55 475.49 -41.78Q482.03 -37 484.38 -28.19L475.42 -29.37V-46.7Q475.42 -50.81 472.48 -54.04Q469.54 -57.27 462.94 -57.27Q458.83 -57.27 453.83 -56.31Q448.84 -55.36 443.41 -52.72L437.68 -66.81Q443.99 -69.9 451.12 -71.66Q458.24 -73.42 465.43 -73.42Q475.27 -73.42 481.73 -69.9Q488.19 -66.37 491.42 -60.21Q494.65 -54.04 494.65 -46.11V0H479.38L475.27 -13.66L484.38 -16.3Q481.88 -7.64 475.2 -2.79Q468.52 2.06 458.38 2.06ZM463.67 -12.63Q468.96 -12.63 472.19 -15.27Q475.42 -17.91 475.42 -22.32Q475.42 -26.87 472.19 -29.44Q468.96 -32.01 463.67 -32.01Q458.38 -32.01 455.15 -29.44Q451.92 -26.87 451.92 -22.32Q451.92 -17.91 455.15 -15.27Q458.38 -12.63 463.67 -12.63ZM540.18 1.32Q529.16 1.32 522.78 -4.48Q516.39 -10.28 516.39 -23.05V-70.93L516.09 -71.81L520.06 -88.69H535.62V-26.14Q535.62 -21.44 537.9 -19.31Q540.18 -17.18 543.7 -17.18Q546.05 -17.18 547.96 -17.55Q549.87 -17.91 551.34 -18.36V-0.44Q548.99 0.44 546.34 0.88Q543.7 1.32 540.18 1.32ZM505.23 -54.04V-71.81H551.34V-54.04ZM597.59 1.47Q586.87 1.47 578.8 -3.16Q570.72 -7.78 566.31 -16.15Q561.91 -24.52 561.91 -35.83Q561.91 -46.99 566.31 -55.43Q570.72 -63.88 578.8 -68.65Q586.87 -73.42 597.59 -73.42Q608.46 -73.42 616.46 -68.58Q624.46 -63.73 628.87 -55.29Q633.27 -46.84 633.27 -35.98Q633.27 -34.36 633.2 -32.82Q633.13 -31.28 632.83 -30.25H577.62V-44.64H618.3L615.36 -37.74Q615.36 -46.84 611.03 -52.57Q606.7 -58.3 597.59 -58.3Q589.66 -58.3 584.82 -53.38Q579.97 -48.46 579.97 -40.23V-32.45Q579.97 -23.79 584.89 -18.87Q589.81 -13.95 598.33 -13.95Q605.81 -13.95 610.07 -17.03Q614.33 -20.12 617.42 -24.67L630.78 -17.03Q625.93 -8.08 617.64 -3.3Q609.34 1.47 597.59 1.47Z"/></svg></h1>
     <p class="tagline">A space where ideas take shape. Something is being built here — check back soon.</p>
     <div class="divider" role="presentation"></div>
     <div class="footer-row">
